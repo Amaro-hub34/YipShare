@@ -10,7 +10,7 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.startupidea.yipshare.R;
-import com.startupidea.yipshare.feedback.Report;
+import com.startupidea.yipshare.dto.feedback.Report;
 
 public class ReportAdapter extends ListAdapter<Report, ReportAdapter.ReportViewHolder> {
 
@@ -21,7 +21,7 @@ public class ReportAdapter extends ListAdapter<Report, ReportAdapter.ReportViewH
     private final OnReportClick onReportClick;
 
     public ReportAdapter(OnReportClick onReportClick) {
-        super(new RecordDiff<>(report -> report.id() == null ? report : report.id()));
+        super(new RecordDiff<>(report -> report.getId() == null ? report : report.getId()));
         this.onReportClick = onReportClick;
     }
 
@@ -35,9 +35,9 @@ public class ReportAdapter extends ListAdapter<Report, ReportAdapter.ReportViewH
     @Override
     public void onBindViewHolder(@NonNull ReportViewHolder holder, int position) {
         Report report = getItem(position);
-        holder.statusLabel.setText(report.state().getMessageRes());
-        holder.statusLabel.setBackgroundResource(report.state().getBadgeRes());
-        holder.textLabel.setText(report.text());
+        holder.statusLabel.setText(report.getState().getMessageRes());
+        holder.statusLabel.setBackgroundResource(report.getState().getBadgeRes());
+        holder.textLabel.setText(report.getText());
         holder.itemView.setOnClickListener(onReportClick == null ? null : v -> onReportClick.onReportClick(report));
         holder.itemView.setClickable(onReportClick != null);
     }

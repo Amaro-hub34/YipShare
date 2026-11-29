@@ -12,17 +12,17 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.startupidea.yipshare.DetalleArticuloActivity;
+import com.startupidea.yipshare.control.DetalleArticuloActivity;
 import com.startupidea.yipshare.R;
-import com.startupidea.yipshare.item.Item;
-import com.startupidea.yipshare.utils.ImagePreviewUtil;
+import com.startupidea.yipshare.dto.item.Item;
+import com.startupidea.yipshare.util.ImagePreviewUtil;
 
 public class ArticuloAdapter extends ListAdapter<Item, ArticuloAdapter.ArticuloViewHolder> {
 
     private static final int CARD_IMAGE_MAX_SIZE_PX = 400;
 
     public ArticuloAdapter() {
-        super(new RecordDiff<>(Item::id));
+        super(new RecordDiff<>(Item::getId));
     }
 
     @NonNull
@@ -63,10 +63,10 @@ public class ArticuloAdapter extends ListAdapter<Item, ArticuloAdapter.ArticuloV
         }
 
         void bind(Item item) {
-            nameLabel.setText(item.payload().getName());
+            nameLabel.setText(item.getPayload().getName());
             lenderLabel.setVisibility(View.GONE);
             ratingLabel.setVisibility(View.GONE);
-            ImagePreviewUtil.loadInto(itemImage, item.payload().getImageUri(), CARD_IMAGE_MAX_SIZE_PX);
+            ImagePreviewUtil.loadInto(itemImage, item.getPayload().getImageUri(), CARD_IMAGE_MAX_SIZE_PX);
         }
     }
 }

@@ -10,7 +10,7 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.startupidea.yipshare.R;
-import com.startupidea.yipshare.condominium.Unit;
+import com.startupidea.yipshare.dto.condominium.Unit;
 
 import java.util.function.Consumer;
 
@@ -19,7 +19,7 @@ public class UnitAdapter extends ListAdapter<Unit, UnitAdapter.UnitViewHolder> {
     private final Consumer<Unit> onUnitClick;
 
     public UnitAdapter(Consumer<Unit> onUnitClick) {
-        super(new RecordDiff<>(Unit::id));
+        super(new RecordDiff<>(Unit::getId));
         this.onUnitClick = onUnitClick;
     }
 
@@ -33,7 +33,7 @@ public class UnitAdapter extends ListAdapter<Unit, UnitAdapter.UnitViewHolder> {
     @Override
     public void onBindViewHolder(@NonNull UnitViewHolder holder, int position) {
         Unit unit = getItem(position);
-        holder.nameLabel.setText(unit.name());
+        holder.nameLabel.setText(unit.getName());
         holder.itemView.setOnClickListener(v -> onUnitClick.accept(unit));
     }
 

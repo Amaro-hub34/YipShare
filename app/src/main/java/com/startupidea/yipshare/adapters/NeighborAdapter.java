@@ -12,8 +12,8 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.startupidea.yipshare.R;
-import com.startupidea.yipshare.condominium.Neighbor;
-import com.startupidea.yipshare.utils.PhoneUtil;
+import com.startupidea.yipshare.dto.condominium.Neighbor;
+import com.startupidea.yipshare.util.PhoneUtil;
 
 import java.util.Locale;
 
@@ -28,7 +28,7 @@ public class NeighborAdapter extends ListAdapter<Neighbor, NeighborAdapter.Neigh
     private final OnNeighborAction listener;
 
     public NeighborAdapter(OnNeighborAction listener) {
-        super(new RecordDiff<>(Neighbor::userId));
+        super(new RecordDiff<>(Neighbor::getUserId));
         this.listener = listener;
     }
 
@@ -42,20 +42,20 @@ public class NeighborAdapter extends ListAdapter<Neighbor, NeighborAdapter.Neigh
     @Override
     public void onBindViewHolder(@NonNull NeighborViewHolder holder, int position) {
         Neighbor neighbor = getItem(position);
-        String unit = holder.itemView.getContext().getString(R.string.unidad_vecino, neighbor.unit());
-        if (neighbor.admin()) {
+        String unit = holder.itemView.getContext().getString(R.string.unidad_vecino, neighbor.getUnit());
+        if (neighbor.isAdmin()) {
             unit = unit + " · " + holder.itemView.getContext().getString(R.string.rol_admin_condominio);
         }
-        holder.nameLabel.setText(neighbor.username());
+        holder.nameLabel.setText(neighbor.getUsername());
         holder.unitLabel.setText(unit);
         holder.ratingBar.setRating(neighbor.getRating());
         holder.ratingLabel.setText(String.format(Locale.getDefault(), "%.1f", neighbor.getRating()));
-        PhoneUtil.attach(holder.phoneLabel, neighbor.phoneNumber());
+        PhoneUtil.attach(holder.phoneLabel, neighbor.getPhoneNumber());
         holder.neighborArea.setOnClickListener(v -> listener.onNeighborClick(neighbor));
 
         holder.loanAccess.setOnCheckedChangeListener(null);
         holder.loanAccess.setChecked(neighbor.canRequestLoans());
-        holder.loanAccess.setVisibility(neighbor.admin() ? View.GONE : View.VISIBLE);
+        holder.loanAccess.setVisibility(neighbor.isAdmin() ? View.GONE : View.VISIBLE);
         holder.loanAccess.setOnCheckedChangeListener((button, checked) -> listener.onLoanAccessChange(neighbor, checked));
     }
 

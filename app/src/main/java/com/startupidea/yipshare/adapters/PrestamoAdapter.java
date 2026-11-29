@@ -12,12 +12,12 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.startupidea.yipshare.DetalleArticuloActivity;
+import com.startupidea.yipshare.control.DetalleArticuloActivity;
 import com.startupidea.yipshare.R;
-import com.startupidea.yipshare.loan.Loan;
-import com.startupidea.yipshare.loan.LoanStatus;
-import com.startupidea.yipshare.utils.ImagePreviewUtil;
-import com.startupidea.yipshare.utils.PhoneUtil;
+import com.startupidea.yipshare.dto.loan.Loan;
+import com.startupidea.yipshare.dto.loan.LoanStatus;
+import com.startupidea.yipshare.util.ImagePreviewUtil;
+import com.startupidea.yipshare.util.PhoneUtil;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -29,7 +29,7 @@ public class PrestamoAdapter extends ListAdapter<Loan, PrestamoAdapter.PrestamoV
     private static final int CARD_IMAGE_MAX_SIZE_PX = 400;
 
     public PrestamoAdapter() {
-        super(new RecordDiff<>(Loan::id));
+        super(new RecordDiff<>(Loan::getId));
     }
 
     @NonNull
@@ -43,15 +43,15 @@ public class PrestamoAdapter extends ListAdapter<Loan, PrestamoAdapter.PrestamoV
     @Override
     public void onBindViewHolder(@NonNull PrestamoViewHolder holder, int position) {
         Loan loan = getItem(position);
-        holder.typeLabel.setText(loan.lentByMe() ? R.string.prestaste_a : R.string.te_prestaron);
-        ImagePreviewUtil.loadInto(holder.itemImage, loan.imageUri(), CARD_IMAGE_MAX_SIZE_PX);
-        holder.itemLabel.setText(loan.itemName());
-        holder.personLabel.setText(loan.otherUsername());
-        holder.statusLabel.setText(loan.status().getMessageRes());
-        holder.statusLabel.setBackgroundResource(loan.status().getBadgeRes());
+        holder.typeLabel.setText(loan.isLentByMe() ? R.string.prestaste_a : R.string.te_prestaron);
+        ImagePreviewUtil.loadInto(holder.itemImage, loan.getImageUri(), CARD_IMAGE_MAX_SIZE_PX);
+        holder.itemLabel.setText(loan.getItemName());
+        holder.personLabel.setText(loan.getOtherUsername());
+        holder.statusLabel.setText(loan.getStatus().getMessageRes());
+        holder.statusLabel.setBackgroundResource(loan.getStatus().getBadgeRes());
         String message = whatsAppMessage(holder.itemView.getContext(), loan);
-        if (message != null) PhoneUtil.attachWhatsApp(holder.phoneLabel, loan.otherPhoneNumber(), message, loan.imageUri());
-        else PhoneUtil.attach(holder.phoneLabel, loan.otherPhoneNumber());
+        if (message != null) PhoneUtil.attachWhatsApp(holder.phoneLabel, loan.getOtherPhoneNumber(), message, loan.getImageUri());
+        else PhoneUtil.attach(holder.phoneLabel, loan.getOtherPhoneNumber());
 
         holder.itemView.setOnClickListener(v -> {
             int current = holder.getBindingAdapterPosition();
@@ -65,9 +65,9 @@ public class PrestamoAdapter extends ListAdapter<Loan, PrestamoAdapter.PrestamoV
     }
 
     private static String whatsAppMessage(Context context, Loan loan) {
-        if (!loan.lentByMe() && loan.status() == LoanStatus.ACCEPTED)
-            return context.getString(R.string.mensaje_interes_articulo, loan.itemName());
-        if (loan.status() == LoanStatus.ON_LOAN && isToday(loan.endDate()))
+        if (!loan.isLentByMe() && loan.getStatus() == LoanStatus.ACCEPTED)
+            return context.getString(R.string.mensaje_interes_articulo, loan.getItemName());
+        if (loan.getStatus() == LoanStatus.ON_LOAN && isToday(loan.getEndDate()))
             return context.getString(R.string.mensaje_dia_entrega);
         return null;
     }

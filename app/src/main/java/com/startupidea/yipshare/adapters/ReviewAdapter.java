@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.startupidea.yipshare.R;
-import com.startupidea.yipshare.feedback.Review;
+import com.startupidea.yipshare.dto.feedback.Review;
 
 public class ReviewAdapter extends ListAdapter<Review, ReviewAdapter.ReviewViewHolder> {
 
@@ -29,9 +29,9 @@ public class ReviewAdapter extends ListAdapter<Review, ReviewAdapter.ReviewViewH
     @Override
     public void onBindViewHolder(@NonNull ReviewViewHolder holder, int position) {
         Review review = getItem(position);
-        holder.authorLabel.setText(review.authorUsername());
+        holder.authorLabel.setText(review.getAuthorUsername());
         holder.ratingBar.setRating(review.getRating());
-        holder.textLabel.setText(review.text());
+        holder.textLabel.setText(review.getText());
     }
 
     static class ReviewViewHolder extends RecyclerView.ViewHolder {

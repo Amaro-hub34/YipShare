@@ -10,7 +10,7 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.startupidea.yipshare.R;
-import com.startupidea.yipshare.notification.Notification;
+import com.startupidea.yipshare.dto.notification.Notification;
 
 public class InboxAdapter extends ListAdapter<Notification, InboxAdapter.InboxViewHolder> {
 
@@ -23,7 +23,7 @@ public class InboxAdapter extends ListAdapter<Notification, InboxAdapter.InboxVi
     private final OnNotificationAction listener;
 
     public InboxAdapter(OnNotificationAction listener) {
-        super(new RecordDiff<>(Notification::id));
+        super(new RecordDiff<>(Notification::getId));
         this.listener = listener;
     }
 
@@ -37,11 +37,11 @@ public class InboxAdapter extends ListAdapter<Notification, InboxAdapter.InboxVi
     @Override
     public void onBindViewHolder(@NonNull InboxViewHolder holder, int position) {
         Notification notification = getItem(position);
-        holder.statusLabel.setText(notification.read() ? R.string.aviso_leido : R.string.aviso_nuevo);
+        holder.statusLabel.setText(notification.isRead() ? R.string.aviso_leido : R.string.aviso_nuevo);
         holder.statusLabel.setBackgroundResource(
-                notification.read() ? R.drawable.bg_badge_disponible : R.drawable.bg_badge_uso);
+                notification.isRead() ? R.drawable.bg_badge_disponible : R.drawable.bg_badge_uso);
         holder.textLabel.setText(holder.itemView.getContext()
-                .getString(R.string.aviso_texto, notification.header(), notification.body()));
+                .getString(R.string.aviso_texto, notification.getHeader(), notification.getBody()));
         holder.itemView.setOnClickListener(v -> listener.onRead(notification));
         holder.itemView.setOnLongClickListener(v -> {
             listener.onDelete(notification);

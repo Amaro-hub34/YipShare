@@ -13,7 +13,7 @@
         android:theme="@style/Theme.YipShare">
 
         <activity
-            android:name=".animation_yipshare.SplashActivity"
+            android:name=".control.SplashActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="true"
             android:theme="@style/Theme.Splash">
@@ -24,67 +24,67 @@
         </activity>
 
         <activity
-            android:name=".MainActivity"
+            android:name=".control.MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false" />
 
         <activity
-            android:name=".PantallaPrincipalActivity"
+            android:name=".control.PantallaPrincipalActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false" />
 
         <activity
-            android:name=".register.RegistroCuenta1Activity"
+            android:name=".control.register.RegistroCuenta1Activity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false" />
 
         <activity
-            android:name=".TermsAndConditionsActivity"
+            android:name=".control.TermsAndConditionsActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false" />
-        <activity android:name=".register.RegistroCuenta2Activity"
+        <activity android:name=".control.register.RegistroCuenta2Activity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false" />
-        <activity android:name=".RegistrarCondominioActivity"
+        <activity android:name=".control.RegistrarCondominioActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false" />
-        <activity android:name=".IngresoCondominioActivity"
+        <activity android:name=".control.IngresoCondominioActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false" />
-        <activity android:name=".NotificacionActivity"
+        <activity android:name=".control.NotificacionActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false" />
-        <activity android:name=".PerfilActivity"
+        <activity android:name=".control.PerfilActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false" />
-        <activity android:name=".DetalleArticuloActivity"
+        <activity android:name=".control.DetalleArticuloActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false" />
-        <activity android:name=".ReporteActivity"
+        <activity android:name=".control.ReporteActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false" />
-        <activity android:name=".PrestamoActivity"
+        <activity android:name=".control.PrestamoActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false"/>
-        <activity android:name=".CodigoPrestamoActivity"
+        <activity android:name=".control.CodigoPrestamoActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false"/>
-        <activity android:name=".FormularioArticuloActivity"
+        <activity android:name=".control.FormularioArticuloActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false"/>
-        <activity android:name=".NeighborsActivity"
+        <activity android:name=".control.NeighborsActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false" />
-        <activity android:name=".UnitsActivity"
+        <activity android:name=".control.UnitsActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false" />
-        <activity android:name=".CondominiumFeedbackActivity"
+        <activity android:name=".control.CondominiumFeedbackActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false" />
-        <activity android:name=".UserFeedbackActivity"
+        <activity android:name=".control.UserFeedbackActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false" />
-        <activity android:name=".CalificarUsuarioActivity"
+        <activity android:name=".control.CalificarUsuarioActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
             android:exported="false"/>
 

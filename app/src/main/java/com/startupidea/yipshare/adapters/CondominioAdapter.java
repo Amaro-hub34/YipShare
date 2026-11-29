@@ -10,7 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.startupidea.yipshare.R;
-import com.startupidea.yipshare.condominium.CondominiumMembership;
+import com.startupidea.yipshare.dto.condominium.CondominiumMembership;
 
 import java.util.List;
 
@@ -59,11 +59,11 @@ public class CondominioAdapter extends RecyclerView.Adapter<CondominioAdapter.Co
     public void onBindViewHolder(@NonNull CondominioViewHolder holder, int position) {
         boolean active = position == selected;
         CondominiumMembership membership = memberships.get(position);
-        int pending = membership.pendingNotifications();
+        int pending = membership.getPendingNotifications();
         holder.nameLabel.setText(pending > 0
-                ? holder.itemView.getContext().getString(R.string.condominio_con_pendientes, membership.name(), pending)
-                : membership.name());
-        holder.detailLabel.setText(membership.admin() ? R.string.rol_admin_condominio : R.string.residente);
+                ? holder.itemView.getContext().getString(R.string.condominio_con_pendientes, membership.getName(), pending)
+                : membership.getName());
+        holder.detailLabel.setText(membership.isAdmin() ? R.string.rol_admin_condominio : R.string.residente);
         holder.checkImage.animate().cancel();
         holder.checkImage.setScaleX(1f);
         holder.checkImage.setScaleY(1f);

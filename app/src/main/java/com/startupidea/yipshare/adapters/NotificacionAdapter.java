@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.startupidea.yipshare.R;
-import com.startupidea.yipshare.loan.LoanRequest;
+import com.startupidea.yipshare.dto.loan.LoanRequest;
 
 import java.util.Locale;
 
@@ -28,7 +28,7 @@ public class NotificacionAdapter extends ListAdapter<LoanRequest, NotificacionAd
     private final OnLoanRequestAction listener;
 
     public NotificacionAdapter(OnLoanRequestAction listener) {
-        super(new RecordDiff<>(LoanRequest::loanId));
+        super(new RecordDiff<>(LoanRequest::getLoanId));
         this.listener = listener;
     }
 
@@ -43,11 +43,11 @@ public class NotificacionAdapter extends ListAdapter<LoanRequest, NotificacionAd
     @Override
     public void onBindViewHolder(@NonNull NotificacionViewHolder holder, int position) {
         LoanRequest request = getItem(position);
-        holder.itemNameLabel.setText(request.itemName());
-        holder.requesterLabel.setText(request.requesterUsername());
+        holder.itemNameLabel.setText(request.getItemName());
+        holder.requesterLabel.setText(request.getRequesterUsername());
         holder.ratingBar.setRating(request.getRequesterRating());
         holder.ratingLabel.setText(String.format(Locale.getDefault(), "%.1f", request.getRequesterRating()));
-        holder.requestTextLabel.setText(request.requestText());
+        holder.requestTextLabel.setText(request.getRequestText());
 
         holder.requesterLabel.setOnClickListener(v -> listener.onRequesterClick(request));
         holder.ratingRow.setOnClickListener(v -> listener.onRequesterClick(request));
