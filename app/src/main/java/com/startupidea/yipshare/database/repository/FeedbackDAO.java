@@ -57,7 +57,6 @@ public class FeedbackDAO implements FeedbackRepository {
     private static final String[] otherUserColumn
             = {"CASE WHEN " + Loans.LENDER_ID + " = ? THEN " + Loans.USER_ID + " ELSE " + Loans.LENDER_ID + " END"};
 
-    // Reviews y Reports usan los mismos nombres de columna loan_id y author_id
     private static final String byLoanAndAuthor = Reviews.LOAN_ID + " = ? AND " + Reviews.AUTHOR_ID + " = ?";
 
     private static final String updateComputedRating
@@ -181,7 +180,6 @@ public class FeedbackDAO implements FeedbackRepository {
     }
 
     private String otherUserOf(String loanId, String userId) {
-        // el ? de la columna CASE va antes que el del WHERE
         try (Cursor cursor = databaseDriver.getReadableDatabase().query(Loans.TABLE, otherUserColumn,
                 Loans.ID + " = ?", new String[]{userId, loanId}, null, null, null)) {
             cursor.moveToFirst();

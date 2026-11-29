@@ -139,7 +139,6 @@ public class CondominiumDAO implements CondominiumRepository {
         values.put(PendingMembers.USER_ID, userId);
         values.put(PendingMembers.CONDOMINIUM_ID, condominiumId);
         values.put(PendingMembers.UNIT, unit);
-        // los ? se enlazan en orden: primero el del WHERE, luego el del ORDER BY
         try (Cursor cursor = db.query(Units.TABLE, new String[]{Units.ID}, Units.CONDOMINIUM_ID + " = ?",
                 new String[]{condominiumId, unit}, null, null, suggestedUnitOrder, "1")) {
             if (cursor.moveToFirst()) values.put(PendingMembers.SUGGESTED_UNIT_ID, cursor.getString(0));

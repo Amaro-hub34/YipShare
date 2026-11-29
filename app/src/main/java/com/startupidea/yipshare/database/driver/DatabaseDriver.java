@@ -222,8 +222,6 @@ public class DatabaseDriver extends SQLiteOpenHelper {
 
     /*
      * Pruebas: las versiones 1 a 12 solo se usaron en desarrollo, por eso aquí se borran
-     * todas las tablas y se vuelven a crear. Se pierden los datos de prueba.
-     * Producción: cuando la app se publique, cambiar esto por ALTER TABLE por versión
      * (if (oldVersion < N) ...) para no borrar los datos de los usuarios.
      */
     @Override

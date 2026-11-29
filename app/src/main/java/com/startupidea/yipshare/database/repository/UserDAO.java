@@ -37,7 +37,6 @@ public class UserDAO implements UserRepository {
 
     private static final String byId = Users.ID + " = ?";
 
-    // Un usuario nuevo todavía no tiene id; -1 nunca lo genera AUTOINCREMENT
     private static final String NO_ID = "-1";
 
     private final DatabaseDriver databaseDriver;
@@ -143,7 +142,6 @@ public class UserDAO implements UserRepository {
     }
 
     private boolean isTaken(String column, String value, String id) {
-        // column siempre es una constante de Users, nunca texto del usuario
         try (Cursor cursor = databaseDriver.getReadableDatabase().query(Users.TABLE, idColumn,
                 column + " = ? AND " + Users.ID + " <> ?", new String[]{value, id}, null, null, null)) {
             return cursor.moveToFirst();
