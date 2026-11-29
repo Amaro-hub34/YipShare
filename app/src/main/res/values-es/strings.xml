@@ -77,7 +77,7 @@
     <string name="tv_articulo_codigo">[Nombre del artículo]</string>
     <string name="btn_generar_codigo">Generar código</string>
     <string name="or">ó</string>
-    <string name="et_codigo">Ingresa el código de 6 dígitos</string>
+    <string name="et_codigo">Ingresa el código de 6 caracteres</string>
     <string name="btn_confirmar_codigo">Confirmar código</string>
 
     <string name="DA_tv_titulo_pantalla">Detalle del Artículo</string>
@@ -220,7 +220,7 @@
     <string name="item_direccion_unidad">Dirección / Unidad</string>
 
     <string name="te_prestaron">Te prestaron</string>
-    <string name="error_codigo_longitud">Debe tener 6 dígitos</string>
+    <string name="error_codigo_longitud">Debe tener 6 caracteres</string>
     <string name="codigo_confirmado">Código confirmado</string>
 
     <string name="terms_titulo">Términos y Condiciones</string>
@@ -386,4 +386,7 @@
     <string name="opcion_galeria">Galería</string>
     <string name="opcion_camara">Cámara</string>
     <string name="error_sin_camara">No hay una app de cámara disponible</string>
+    <string name="sin_fecha">Por definir</string>
+    <string name="articulo_solicitado">Solicitado</string>
+    <string name="error_codigo_incorrecto">Código incorrecto</string>
 </resources>

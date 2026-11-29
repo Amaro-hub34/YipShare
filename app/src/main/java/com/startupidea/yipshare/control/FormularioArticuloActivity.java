@@ -105,7 +105,10 @@ public class FormularioArticuloActivity extends AppCompatActivity {
         findViewById(R.id.btn_cambiar_imagen).setOnClickListener(v -> chooseImageSource());
         Button mainButton = findViewById(R.id.btn_accion_principal);
         mainButton.setOnClickListener(v -> tryPostItem());
-        if (editingItem != null) mainButton.setText(R.string.btn_guardar_cambios);
+        if (editingItem != null) {
+            mainButton.setText(R.string.btn_guardar_cambios);
+            ((TextView) findViewById(R.id.tv_titulo_pantalla)).setText(R.string.btn_editar_articulo);
+        }
 
         if (savedInstanceState != null) {
             String savedCameraFile = savedInstanceState.getString(KEY_CAMERA_FILE);

@@ -18,6 +18,7 @@ import com.startupidea.yipshare.database.driver.DatabaseContract.Reports;
 import com.startupidea.yipshare.database.driver.DatabaseContract.Reviews;
 import com.startupidea.yipshare.database.driver.DatabaseContract.Units;
 import com.startupidea.yipshare.database.driver.DatabaseContract.Users;
+import com.startupidea.yipshare.database.repository.SessionRepository;
 import com.startupidea.yipshare.util.ImageFileUtil;
 
 import java.io.BufferedReader;
@@ -185,9 +186,9 @@ public class DatabaseDriver extends SQLiteOpenHelper {
         db.execSQL(createReportEvidences);
         db.execSQL(createNotifications);
         loadSeed(db);
+        new SessionRepository(context).deleteSession();
     }
 
-    // Datos copiados del Postgres de yipshare-backend con scripts/seed_from_backend.py, una sentencia por línea
     private void loadSeed(SQLiteDatabase db) {
         File imagesFolder = ImageFileUtil.folder(context);
         String imagesUri = Uri.fromFile(imagesFolder).toString();

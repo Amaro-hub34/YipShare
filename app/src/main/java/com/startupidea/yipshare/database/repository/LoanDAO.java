@@ -187,7 +187,7 @@ public class LoanDAO implements LoanRepository {
                 if (!cursor.moveToFirst()) throw notActive();
                 status = LoanStatus.parse(cursor.getString(0));
                 if (!status.acceptsCode()) throw notActive();
-                if (!code.equals(cursor.getString(4))) throw new BadRequestException("Loan code is wrong or must have 6 digits", R.string.error_codigo_longitud);
+                if (!code.equals(cursor.getString(4))) throw new BadRequestException("Loan code is wrong", R.string.error_codigo_incorrecto);
                 articleId = cursor.getString(1);
                 days = cursor.getInt(3);
             }

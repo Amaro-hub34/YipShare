@@ -219,7 +219,12 @@ public class DetalleArticuloActivity extends AppCompatActivity {
                 getString(R.string.confirmar_solicitar_articulo, item.getPayload().getName(), duration),
                 () -> new LoadingOverlay(this).run(
                         () -> loanService.requestLoan(userId, item, getString(R.string.texto_solicitud, duration), days),
-                        () -> Toast.makeText(this, R.string.solicitud_enviada, Toast.LENGTH_SHORT).show(),
+                        () -> {
+                            Toast.makeText(this, R.string.solicitud_enviada, Toast.LENGTH_SHORT).show();
+                            Button requestButton = findViewById(R.id.btn_accion_articulo);
+                            requestButton.setText(R.string.articulo_solicitado);
+                            requestButton.setEnabled(false);
+                        },
                         e -> Toast.makeText(this, e.getMessageRes(), Toast.LENGTH_LONG).show()));
     }
 
@@ -254,7 +259,8 @@ public class DetalleArticuloActivity extends AppCompatActivity {
 
         String startDate = loan.getStartDate() == null ? getString(R.string.sin_iniciar) : loan.getStartDate();
         TextView datesLabel = findViewById(R.id.tv_fechas_prestamo);
-        datesLabel.setText(getString(R.string.fechas_prestamo, startDate, loan.getEndDate()));
+        String endDate = loan.getEndDate() == null ? getString(R.string.sin_fecha) : loan.getEndDate();
+        datesLabel.setText(getString(R.string.fechas_prestamo, startDate, endDate));
         datesLabel.setVisibility(View.VISIBLE);
 
         findViewById(R.id.tv_categoria).setVisibility(View.GONE);

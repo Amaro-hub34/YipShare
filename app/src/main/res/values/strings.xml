@@ -78,7 +78,7 @@
     <string name="tv_articulo_codigo">[Item name]</string>
     <string name="btn_generar_codigo">Generate code</string>
     <string name="or">or</string>
-    <string name="et_codigo">Enter the 6-digit code</string>
+    <string name="et_codigo">Enter the 6-character code</string>
     <string name="btn_confirmar_codigo">Confirm code</string>
 
     <string name="DA_tv_titulo_pantalla">Item Details</string>
@@ -220,7 +220,7 @@
     <string name="item_direccion_unidad">Address / Unit</string>
 
     <string name="te_prestaron">Lent to you by</string>
-    <string name="error_codigo_longitud">Must be 6 digits</string>
+    <string name="error_codigo_longitud">Must have 6 characters</string>
     <string name="codigo_confirmado">Code confirmed</string>
 
     <string name="terms_titulo">Terms and Conditions</string>
@@ -393,4 +393,7 @@
     <string name="opcion_galeria">Gallery</string>
     <string name="opcion_camara">Camera</string>
     <string name="error_sin_camara">No camera app is available</string>
+    <string name="sin_fecha">To be defined</string>
+    <string name="articulo_solicitado">Requested</string>
+    <string name="error_codigo_incorrecto">Wrong code</string>
 </resources>

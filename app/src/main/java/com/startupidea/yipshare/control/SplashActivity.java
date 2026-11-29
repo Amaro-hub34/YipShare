@@ -45,6 +45,7 @@ public class SplashActivity extends AppCompatActivity {
         } catch (AppException e) {
             active = false;
         }
+        active = active && session.getUserId() != null;
         if (!active) session.deleteSession();
         return active;
     }

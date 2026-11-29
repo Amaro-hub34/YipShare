@@ -1,8 +1,3 @@
-"""Copia los datos del Postgres de yipshare-backend a app/src/main/assets/seed.sql (solo lectura sobre Postgres).
-
-Uso: python3 scripts/seed_from_backend.py <codes.json> <carpeta uploads del backend>
-codes.json: {short_code: codigo sqids sin guion}, generado con encodeInvCode del backend.
-"""
 import hashlib
 import json
 import os
@@ -35,7 +30,6 @@ def lit(value):
         return "1" if value else "0"
     if isinstance(value, (int, float)):
         return str(value)
-    # una sentencia por línea: los saltos de línea del texto van como char(10)
     text = str(value).replace("'", "''").replace("\r", "").replace("\n", "' || char(10) || '")
     return "'" + text + "'"
 
